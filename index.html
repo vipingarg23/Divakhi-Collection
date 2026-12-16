@@ -493,6 +493,11 @@
           />
         </div>
 
+        <div class="px-3.5 py-2.5 rounded-xl bg-sand border border-stonewarm/80 flex items-center justify-between text-sm">
+          <span class="font-medium text-charcoal">Order Total</span>
+          <span id="cartTotal" class="font-semibold text-charcoal">₹0</span>
+        </div>
+
         <div class="px-3.5 py-2.5 rounded-xl bg-ivory border border-stonewarm/80 flex items-center justify-between text-xs">
           <span class="text-mutedink">Payment Mode</span>
           <span class="font-semibold text-charcoal">UPI Payment via WhatsApp</span>
@@ -543,7 +548,7 @@
       'Dohar (Light Weight Cotton)'
     ];
 
-    // Catalog with price: null so no price tags or ₹0 appear anywhere
+    // Catalog. Prices are per piece, in rupees (price: null would hide the price).
     const PRODUCTS = [
       // 1. Luxury Collection — Single Bed Pure Cotton (60 x 90 in)
       {
@@ -557,7 +562,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#F5F2EC', primary: '#445C78', secondary: '#8FA2B8', border: '#2D3F54' },
         varieties: {
-          'Single Bed': { price: null, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
+          'Single Bed': { price: 550, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
         }
       },
       // 2. Elite Handlook Collection — Single Bed Pure Cotton (60 x 90 in)
@@ -572,7 +577,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FAFBF8', primary: '#5A7858', secondary: '#2E588A', border: '#6C8A6A' },
         varieties: {
-          'Single Bed': { price: null, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
+          'Single Bed': { price: 425, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
         }
       },
       // 3. Elite Handlook Collection — Single Bed Pure Cotton (60 x 90 in)
@@ -587,7 +592,7 @@
         patternId: 'teal-garden',
         colors: { ground: '#D7E2DE', primary: '#B7644A', secondary: '#45655F', border: '#C98A75' },
         varieties: {
-          'Single Bed': { price: null, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
+          'Single Bed': { price: 425, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
         }
       },
       // 4. Elite Handlook Collection — Single Bed Pure Cotton (60 x 90 in)
@@ -602,7 +607,7 @@
         patternId: 'midnight-slate',
         colors: { ground: '#E7EDF2', primary: '#2B4054', secondary: '#67839C', border: '#415D75' },
         varieties: {
-          'Single Bed': { price: null, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
+          'Single Bed': { price: 425, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
         }
       },
       // 5. Elite Handlook Collection — Single Bed Pure Cotton (60 x 90 in)
@@ -617,7 +622,7 @@
         patternId: 'azure-medallion',
         colors: { ground: '#F2F6FA', primary: '#3A749A', secondary: '#7EA9C7', border: '#4E86AB' },
         varieties: {
-          'Single Bed': { price: null, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
+          'Single Bed': { price: 425, spec: '60 x 90 in • Flat bedsheet + 1 pillow cover' }
         }
       },
       // Elite Handlook Collection — Queen Size Pure Cotton (95 x 108 in)
@@ -632,7 +637,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FBF8F8', primary: '#A8688F', secondary: '#C0485A', border: '#8C4F78' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 849, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -646,7 +651,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FCFDFA', primary: '#7C9A5C', secondary: '#E08A3C', border: '#7E9C62' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 849, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -660,7 +665,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FBFCFC', primary: '#6E9088', secondary: '#D9824F', border: '#6E9A98' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 849, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -674,7 +679,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FAFAF8', primary: '#8A9096', secondary: '#C45A3C', border: '#7A8084' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 849, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Vibrant Precision Collection — King Size Pure Cotton (108 x 108 in)
@@ -689,7 +694,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#4A2E22', primary: '#C9A15A', secondary: '#EDE3CF', border: '#3A2318' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1149, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -703,7 +708,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#6E6679', primary: '#E9E4EE', secondary: '#4B4458', border: '#5A5266' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1149, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -717,7 +722,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#8A736A', primary: '#EDE4DC', secondary: '#5E4B44', border: '#6F5A52' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1149, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -731,7 +736,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#3E2A3A', primary: '#C25A74', secondary: '#F1E6EC', border: '#2E1D2B' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1149, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Florida Collection — King Size Twill Cotton (108 x 108 in)
@@ -746,7 +751,7 @@
         patternId: 'twill-indigo',
         colors: { ground: '#D9CDB4', primary: '#6B4A3E', secondary: '#F4F0E8', border: '#A89878' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1099, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -760,7 +765,7 @@
         patternId: 'twill-indigo',
         colors: { ground: '#F3F1EF', primary: '#9A979B', secondary: '#CFCBCD', border: '#7E7B80' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1099, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -774,7 +779,7 @@
         patternId: 'twill-indigo',
         colors: { ground: '#DADFB8', primary: '#A0693F', secondary: '#F4F4EA', border: '#B3B88E' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1099, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Sentosa 300 TC Collection — King Size Cotton Satin (108 x 108 in)
@@ -789,7 +794,7 @@
         patternId: 'satin-lattice',
         colors: { ground: '#7E7488', primary: '#CFC8D6', secondary: '#A89FB3', border: '#6A6074' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1499, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Elite Handlook Collection — King Size Pure Cotton (100 x 108 in)
@@ -804,7 +809,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FFFFFF', primary: '#B23A57', secondary: '#3F4B5A', border: '#5E6B78' },
         varieties: {
-          'King Size': { price: null, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -818,7 +823,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#B9B25A', primary: '#2E3320', secondary: '#F1EDDB', border: '#9A9440' },
         varieties: {
-          'King Size': { price: null, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -832,7 +837,7 @@
         patternId: 'emerald-trellis',
         colors: { ground: '#FAFBFC', primary: '#4F8DC4', secondary: '#5B6168', border: '#8EB8DB' },
         varieties: {
-          'King Size': { price: null, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '100 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Discharge Delight Collection — Queen Size Pure Cotton (95 x 108 in)
@@ -847,7 +852,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#2F3A78', primary: '#D9A25A', secondary: '#EFE3CE', border: '#D79A55' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 899, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -861,7 +866,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#DCE5EE', primary: '#4A6FB0', secondary: '#8AA8CE', border: '#4A62A8' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 899, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -875,7 +880,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#E8EAE6', primary: '#4E8A99', secondary: '#A8B357', border: '#3F8DA3' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 899, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -889,7 +894,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#4A4F94', primary: '#C9A0B8', secondary: '#E9E1EC', border: '#3A3F86' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 899, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -903,7 +908,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#6C7482', primary: '#B02A33', secondary: '#EAD9C9', border: '#B02A33' },
         varieties: {
-          'Queen Size': { price: null, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'Queen Size': { price: 899, spec: '95 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Discharge Delight Collection — King Size Pure Cotton (108 x 108 in)
@@ -918,7 +923,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#1E2A4A', primary: '#C9A15A', secondary: '#EFE3CE', border: '#16203A' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 999, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -932,7 +937,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#34548A', primary: '#1F2F52', secondary: '#A9B2C4', border: '#26396A' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 999, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -946,7 +951,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#1D4E7A', primary: '#C03A5A', secondary: '#5FA3BE', border: '#173F63' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 999, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // Anarkali Handlook Collection — King Size Pure Cotton (108 x 108 in)
@@ -961,7 +966,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#F7F8F6', primary: '#1F6B66', secondary: '#5E9C97', border: '#17524E' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -975,7 +980,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#2F7E95', primary: '#2F7E95', secondary: '#F4F8F8', border: '#256578' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -989,7 +994,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#E9806A', primary: '#E9806A', secondary: '#FBF3EF', border: '#D26B56' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -1003,7 +1008,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#2A6FA8', primary: '#2A6FA8', secondary: '#F4F8FB', border: '#1F5887' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -1017,7 +1022,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#EEF5F3', primary: '#2F8A86', secondary: '#7DB5B1', border: '#2A7A76' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 899, spec: '108 x 108 in • Flat bedsheet + 2 pillow covers' }
         }
       },
       // LUX 300 TC Collection — King Size Pure Cotton (108 x 108 in)
@@ -1032,7 +1037,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#F1F0EA', primary: '#4A6FA5', secondary: '#9BA5A0', border: '#34507A' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1349, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -1046,7 +1051,7 @@
         patternId: 'geo-indigo',
         colors: { ground: '#F8F8F4', primary: '#7E9C8E', secondary: '#D1BC5B', border: '#5F7F70' },
         varieties: {
-          'King Size': { price: null, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
+          'King Size': { price: 1349, spec: '108 x 108 in • 300 TC • Flat bedsheet + 2 pillow covers' }
         }
       },
       {
@@ -1060,7 +1065,7 @@
         patternId: 'cambric-vine',
         colors: { ground: '#EDE6DA', primary: '#7F9A94', secondary: '#C9C46A', border: '#6F8A84' },
         varieties: {
-          'Dohar (Light Weight Cotton)': { price: null, spec: 'Single Bed • Light Weight Cambric Cotton Dohar' }
+          'Dohar (Light Weight Cotton)': { price: 749, spec: 'Single Bed • Light Weight Cambric Cotton Dohar' }
         }
       },
       {
@@ -1074,7 +1079,7 @@
         patternId: 'mulmul-buta',
         colors: { ground: '#F1EFE8', primary: '#6B3A55', secondary: '#B98BB0', border: '#7A5A72' },
         varieties: {
-          'Dohar (Light Weight Cotton)': { price: null, spec: 'Single Bed • Light Weight Mul Mul Cotton Dohar' }
+          'Dohar (Light Weight Cotton)': { price: 799, spec: 'Single Bed • Light Weight Mul Mul Cotton Dohar' }
         }
       },
     ];
@@ -1591,7 +1596,7 @@
                       Variety
                     </span>
                     <span class="text-[11px] font-medium text-terracottadark bg-sand px-2.5 py-0.5 rounded-full">
-                      Price on Inquiry / Set Later
+                      ${formatPrice(product.varieties[chosenVariety].price)}
                     </span>
                   </div>
 
@@ -1728,7 +1733,7 @@
               <div class="mt-4 p-3.5 rounded-2xl bg-sand/70 border border-stonewarm text-xs space-y-1">
                 <div><strong class="text-charcoal">Style:</strong> ${product.pillowNote}</div>
                 <div><strong class="text-charcoal">Selected Spec:</strong> ${specText}</div>
-                <div><strong class="text-charcoal">Pricing:</strong> Price on Inquiry / Set Later</div>
+                <div><strong class="text-charcoal">Price:</strong> ${formatPrice(product.varieties[currentVariety].price)}</div>
                 <div><strong class="text-charcoal">Payment:</strong> UPI Payment via WhatsApp</div>
               </div>
 
@@ -1814,6 +1819,16 @@
     // =========================================================================
     // ORDER BAG & WHATSAPP INTEGRATION
     // =========================================================================
+    function priceOf(productId, variety) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      const v = product && product.varieties[variety];
+      return v && typeof v.price === 'number' ? v.price : null;
+    }
+
+    function formatPrice(n) {
+      return n === null || n === undefined ? 'Price on Inquiry' : '₹' + Number(n).toLocaleString('en-IN');
+    }
+
     function addToCart(productId, variety, qty) {
       const product = PRODUCTS.find((p) => p.id === productId);
       if (!product) return;
@@ -1832,6 +1847,7 @@
           fabric: product.fabric,
           variety,
           spec,
+          price: priceOf(productId, variety),
           qty
         });
       }
@@ -1865,6 +1881,11 @@
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
       badge.textContent = totalQty;
       submitBtn.disabled = cart.length === 0;
+      const totalEl = document.getElementById('cartTotal');
+      if (totalEl) {
+        const allPriced = cart.every((i) => typeof i.price === 'number');
+        totalEl.textContent = allPriced ? formatPrice(cart.reduce((sum, i) => sum + i.price * i.qty, 0)) : '—';
+      }
 
       if (cart.length === 0) {
         container.innerHTML = `
@@ -1918,7 +1939,7 @@
                 </button>
               </div>
 
-              <span class="text-xs font-medium text-mutedink">Price on Inquiry</span>
+              <span class="text-xs font-medium text-charcoal">${item.price === null ? 'Price on Inquiry' : formatPrice(item.price) + ' &times; ' + item.qty + ' = ' + formatPrice(item.price * item.qty)}</span>
             </div>
           </div>
         `
@@ -1941,9 +1962,15 @@
         `• *Variety:* ${variety}`,
         `• *Spec:* ${spec}`,
         `• *Quantity:* ${qty}`,
+        ...(priceOf(productId, variety) !== null
+          ? [
+              `• *Price:* ${formatPrice(priceOf(productId, variety))} each`,
+              `• *Total:* ${formatPrice(priceOf(productId, variety) * qty)}`
+            ]
+          : []),
         `• *Payment Mode:* UPI Payment`,
         ``,
-        `Please share price and UPI payment details.`
+        `Please share UPI payment details.`
       ];
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
@@ -1955,7 +1982,8 @@
 
       const itemBlocks = cart.map(
         (item, idx) =>
-          `${idx + 1}. *${item.name}*\n   Fabric: ${item.fabric} | Variety: ${item.variety} | Qty: ${item.qty}\n   Spec: ${item.spec}`
+          `${idx + 1}. *${item.name}*\n   Fabric: ${item.fabric} | Variety: ${item.variety} | Qty: ${item.qty}\n   Spec: ${item.spec}` +
+          (typeof item.price === 'number' ? `\n   Price: ${formatPrice(item.price)} x ${item.qty} = ${formatPrice(item.price * item.qty)}` : '')
       );
 
       const lines = [
@@ -1970,8 +1998,11 @@
         lines.push(`• *Customer:* ${customerNote}`);
       }
 
+      if (cart.every((i) => typeof i.price === 'number')) {
+        lines.push(`• *Order Total:* ${formatPrice(cart.reduce((sum, i) => sum + i.price * i.qty, 0))}`);
+      }
       lines.push(`• *Payment Mode:* UPI Payment`);
-      lines.push(`Please share price details and UPI payment information.`);
+      lines.push(`Please share UPI payment information.`);
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
     }
